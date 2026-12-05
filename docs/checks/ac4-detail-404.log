@@ -1,0 +1,9 @@
+AC4 detail visibility
+other member reads a published entry: status=200 expected=200
+other member reads a pending entry: status=404 expected=404
+other member reads a rejected entry: status=404 expected=404
+other member reads a draft: status=404 expected=404
+owner reads the rejected entry: status=200 expected=200
+owner reads the pending entry: status=200 expected=200
+anyone reads a soft deleted entry: status=404 expected=404
+anyone reads an unknown id: status=404 expected=404

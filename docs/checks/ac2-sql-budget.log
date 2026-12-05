@@ -1,0 +1,14 @@
+AC2 statement budget, counted with a SQLAlchemy before_cursor_execute listener
+db: dialect=postgresql server_version=16.16
+case                                        rows  statements  budget   ok
+list scope=all, 12 published entries          10           3       4  yes
+list scope=all with tag filter                10           3       4  yes
+list scope=mine                               10           3       4  yes
+detail of one entry                            1           3       4  yes
+list scope=all, 2 published entries            2           3       4  yes
+list scope=all, 1 published entry              1           3       4  yes
+
+statements issued for the ten entry page:
+01 SELECT mini_posts.id, mini_posts.content, mini_posts.tags, mini_posts.status, mini_posts.review_reason, mini_posts.published_at, m
+02 SELECT mini_post_images.post_id, mini_post_images.id, mini_post_images.storage_key, mini_post_images.width, mini_post_images.heigh
+03 SELECT mini_post_likes.post_id FROM mini_post_likes WHERE mini_post_likes.post_id IN (%(post_id_1_1)s::UUID, %(post_id_1_2)s::UUID

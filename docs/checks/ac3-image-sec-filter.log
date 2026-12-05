@@ -1,0 +1,8 @@
+AC3 image visibility filter
+seeded images: pass=2 risky=1 pending=1
+listing images returned: 2
+detail images returned: 2
+risky image id present in any body: False
+pending image id present in any body: False
+thumb spec of a 1200x800 source: 480x320
+large spec of a 1200x800 source: 1200x800

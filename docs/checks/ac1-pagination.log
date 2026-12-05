@@ -1,0 +1,8 @@
+AC1 three consecutive pages over 25 published entries
+page sizes: [10, 10, 5]
+has_more per page: [True, True, False]
+distinct ids collected: 25
+expected ids from the source rows: 25
+duplicates across pages: 0
+missing against the full set: 0
+order check: published_at descending, id descending as tie break

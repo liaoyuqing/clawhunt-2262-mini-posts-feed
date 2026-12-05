@@ -1,0 +1,7 @@
+AC3 signed media URL
+url path segments: ['media', 'mini-posts', '4ba3a5ba-a055-40f4-b8e8-9e982e79f1a2', 'b384d41a-f54b-4ff8-a9ed-b37fdb1de135', 'thumb.png']
+ttl seconds between issue and expiry: 3600
+valid signature served: 200 image/png
+tampered signature: 403 INVALID_SIGNATURE
+expired signature: 403 INVALID_SIGNATURE
+variant substitution (thumb signature on large): rejected
