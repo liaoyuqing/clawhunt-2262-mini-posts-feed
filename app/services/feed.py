@@ -113,8 +113,10 @@ class FeedService:
             tag or "",
             str(principal.org_id),
             str(principal.site_id),
-            str(principal.member_id),
         )
+        # Per-member binding is deliberately left out: the statement is already
+        # scoped to the caller's org, site and identity, so a cursor reused by
+        # another member can only page through that member's own rows.
         keyset = decode_cursor(cursor, fingerprint) if cursor else None
         sort_column = MiniPost.published_at if scope == SCOPE_ALL else MiniPost.created_at
         statement = build_statement(principal, scope=scope, tag=tag)

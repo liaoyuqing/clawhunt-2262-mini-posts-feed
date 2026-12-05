@@ -43,7 +43,10 @@ duplicate or skip a row.
 * The cursor is `c1.` followed by unpadded base64url of a compact JSON object
   `{"v":1,"t":"utc iso","i":"uuid","f":"fingerprint"}`.
 * The fingerprint is the first 12 hex characters of a SHA-256 over the filter
-  parts (scope, tag, org, site, member) joined by an ASCII unit separator. A cursor
+  parts (scope, tag, org, site) joined by an ASCII unit separator; member identity
+  is deliberately not part of it, because the statement itself is already scoped
+  to the caller and a cursor reused by another member can only page that member's
+  own rows. A cursor
   minted for a different filter, a malformed payload or an unsupported version is
   rejected with 400 `INVALID_CURSOR` instead of silently returning wrong rows.
 * `next_cursor` is null on the last page; a last page with exactly ten rows does
